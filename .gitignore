@@ -1,0 +1,33 @@
+# --- Python Ignored ---
+python-backend/venv/
+python-backend/.env
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- .NET Ignored ---
+dotnet-app/bin/
+dotnet-app/obj/
+dotnet-app/stock.db
+dotnet-app/stock.db-journal
+dotnet-app/stock.db-shm
+dotnet-app/stock.db-wal
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# --- IDE Ignored ---
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- OS Ignored ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Intelligent Stock Forecasting Agent</title>
+    <!-- Google Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg-blobs">
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-blue"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon-wrapper">
+                    <i class="fa-solid fa-brain-circuit brain-glow"></i>
+                </div>
+                <div>
+                    <h1>StockPulse <span class="badge-agent">AI AGENT</span></h1>
+                    <p class="subtitle">Full-Stack Intelligent Stock Prediction & Inventory Optimization</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="run-ai-btn" class="btn btn-primary btn-glow">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Run AI Analysis
+                </button>
+            </div>
+        </header>
+
+        <!-- KPI Grid -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span>Total Products</span>
+                    <i class="fa-solid fa-box text-blue"></i>
+                </div>
+                <div class="kpi-value" id="kpi-total-products">-</div>
+                <div class="kpi-footer">Active catalog items</div>
+            </div>
+            <div class="kpi-card danger-glow">
+                <div class="kpi-header">
+                    <span>Stockout Risks</span>
+                    <i class="fa-solid fa-triangle-exclamation text-red"></i>
+                </div>
+                <div class="kpi-value text-red" id="kpi-stockout-risks">-</div>
+                <div class="kpi-footer" id="kpi-stockout-desc">Analyzing inventory levels...</div>
+            </div>
+            <div class="kpi-card warning-glow">
+                <div class="kpi-header">
+                    <span>Below Reorder Level</span>
+                    <i class="fa-solid fa-dolly text-orange"></i>
+                </div>
+                <div class="kpi-value text-orange" id="kpi-below-reorder">-</div>
+                <div class="kpi-footer">Requires purchase order</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span>AI Engine Status</span>
+                    <i class="fa-solid fa-server text-purple"></i>
+                </div>
+                <div class="kpi-value text-purple" id="kpi-engine-mode" style="font-size: 1.5rem; margin-top: 10px;">Fallback</div>
+                <div class="kpi-footer" id="kpi-engine-details">Heuristics Simulation Mode</div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Section -->
+        <main class="dashboard-content">
+            <!-- Left Side: Product Grid -->
+            <section class="panel panel-inventory">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-warehouse"></i> Inventory Warehouse Status</h2>
+                    <span class="panel-subtitle">Current stock database levels</span>
+                </div>
+                <div class="table-wrapper">
+                    <table id="products-table">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>SKU</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Min. Level</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Seeded from JS -->
+                            <tr>
+                                <td colspan="8" class="text-center"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading warehouse inventory...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Right Side: AI Analytics Panel -->
+            <section class="panel panel-ai-analytics">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="report-tab">
+                        <i class="fa-solid fa-file-invoice"></i> AI Analysis Report
+                    </button>
+                    <button class="tab-btn" data-tab="chart-tab">
+                        <i class="fa-solid fa-chart-line"></i> Stock Forecast Charts
+                    </button>
+                </div>
+
+                <div class="tab-content active" id="report-tab">
+                    <div class="agent-terminal" id="agent-report-container">
+                        <div class="terminal-placeholder">
+                            <i class="fa-solid fa-robot pulse-icon"></i>
+                            <h3>AI Stock Analyst Ready</h3>
+                            <p>Click "Run AI Analysis" in the top right to calculate daily velocity, predict stockouts, and compile structured inventory reports.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="chart-tab">
+                    <div class="chart-container-wrapper">
+                        <div class="chart-controls">
+                            <label for="chart-product-select">Select Product to Plot:</label>
+                            <select id="chart-product-select" class="form-select">
+                                <option value="">Run AI prediction first...</option>
+                            </select>
+                        </div>
+                        <div class="canvas-wrapper">
+                            <canvas id="forecast-chart"></canvas>
+                        </div>
+                        <div class="chart-legend-notice">
+                            <p><i class="fa-solid fa-circle-info"></i> The chart forecasts stock level drops over the next 4 weeks based on daily sales velocity.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Restock Modal -->
+    <div id="restock-modal" class="modal">
+        <div class="modal-content glassmorphism">
+            <span class="close-modal">&times;</span>
+            <h3><i class="fa-solid fa-truck-ramp-box"></i> Restock Inventory</h3>
+            <p id="restock-product-name" class="modal-product-name">Product Name</p>
+            <div class="form-group">
+                <label for="restock-qty">Reorder Quantity:</label>
+                <input type="number" id="restock-qty" class="form-input" min="1" value="25">
+            </div>
+            <div class="modal-actions">
+                <button id="cancel-restock-btn" class="btn btn-secondary">Cancel</button>
+                <button id="confirm-restock-btn" class="btn btn-primary">Process Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js and Marked.js CDNs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Frontend logic -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  python-backend:
+    build:
+      context: ./python-backend
+      dockerfile: Dockerfile
+    container_name: stock-prediction-python-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./python-backend/.env
+    restart: unless-stopped
+
+  dotnet-app:
+    build:
+      context: ./dotnet-app
+      dockerfile: Dockerfile
+    container_name: stock-prediction-dotnet-app
+    ports:
+      - "5100:80"
+    environment:
+      # Direct .NET app to connect to the python service container inside Docker network
+      - PythonBackendUrl=http://python-backend:8000
+    depends_on:
+      - python-backend
+    restart: unless-stopped
